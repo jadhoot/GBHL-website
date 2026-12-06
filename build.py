@@ -149,7 +149,7 @@ def footer():
         <li>{e}</li><li>{p}</li>
         <li><a class="social-link" href="{IG}" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg> Instagram @georgianbayhockeylab</a></li><li><a class="social-link" href="{MAPS}" target="_blank" rel="noopener" aria-label="Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg> Google Maps directions</a></li></ul></div>
     </div>
-    <div class="legal"><span>&copy; <span data-year>2026</span> Georgian Bay Hockey Lab. Train. Develop. Perform.</span><span>Facility images marked "Concept rendering" show the planned Lab.</span></div>
+    <div class="legal"><span>&copy; <span data-year>2026</span> Georgian Bay Hockey Lab. Train. Develop. Perform.</span><span></span></div>
   </div>
 </footer>
 <script src="js/site.js" defer></script>
@@ -163,7 +163,7 @@ def cta(title="The vision is ours. The next chapter is yours.", text="Get in tou
   <div class="btns" style="margin:0"><a class="btn" href="contact.html#waitlist"><span>Contact GBHL</span></a></div>
 </div></section>"""
 
-def zone_card(imgname, alt, title, text, tag="Concept rendering"):
+def zone_card(imgname, alt, title, text, tag=""):
     t = f'<span class="tag">{tag}</span>' if tag else ""
     return f'<article class="card reveal"><figure>{img(imgname, alt)}{t}</figure><div class="body"><h3>{title}</h3><p>{text}</p></div></article>'
 
@@ -208,7 +208,7 @@ home = head("index.html",
     "gbhl-og-share-image.jpg",
     [FAQ_SCHEMA] + [person_schema(n, r.replace("&amp;", "&"), "team.html") for _, _, n, r, _, _ in COACHES]) + f"""
 <section class="hero">
-  {img("gbhl-synthetic-ice-rink-dryland-turf-rendering.jpg", "Concept rendering of the Georgian Bay Hockey Lab: synthetic ice rink, sprint lane and dryland turf with strength racks", eager=True)}
+  {img("gbhl-synthetic-ice-rink-dryland-turf-rendering.jpg", "synthetic ice rink, sprint lane and dryland turf with strength racks", eager=True)}
   <div class="stripes" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="wrap"><div class="hero-copy">
     <div class="kicker">Simcoe County's home for elite off-ice hockey development</div>
@@ -219,7 +219,7 @@ home = head("index.html",
       <div><small>GBHL status</small><b>NOW OPEN</b></div>
     </div>
   </div></div>
-  <span class="render-tag">Concept rendering</span>
+  
 </section>
 
 <section class="band"><div class="wrap">
@@ -302,7 +302,7 @@ ZONES = [
      ["Viewing over both training areas", "Space for families", "Advertising placements for local businesses"]),
 ]
 lab_zones = "".join(f"""<article class="zone reveal">
-  <figure class="photo">{img(f, alt)}<figcaption>Concept rendering</figcaption></figure>
+  <figure class="photo">{img(f, alt)}</figure>
   <div><div class="kicker">{k}</div><h2>{t}</h2><p class="lede">{d}</p><ul class="ticks">{"".join(f"<li>{x}</li>" for x in pts)}</ul></div>
 </article>""" for f, alt, k, t, d, pts in ZONES)
 
@@ -322,7 +322,7 @@ lab = head("the-lab.html",
     [{"@type": "ItemList", "name": "Training zones at Georgian Bay Hockey Lab", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": z[3]} for i, z in enumerate(ZONES)]},
      {"@type": "OfferCatalog", "name": "GBHL training programs", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": p[0].replace("&amp;", "&"), "description": p[1], "provider": {"@id": DOMAIN + "/#gbhl"}}} for p in PROGRAMS]}]) + f"""
 <section class="page-hero">
-  {img("gbhl-synthetic-ice-rink-dryland-turf-rendering.jpg", "Concept rendering of the GBHL training floor with synthetic ice and turf", eager=True)}
+  {img("gbhl-synthetic-ice-rink-dryland-turf-rendering.jpg", "GBHL training floor with synthetic ice and turf", eager=True)}
   <div class="wrap"><div class="kicker">The Lab</div><h1>Step inside the Lab</h1>
   <p class="lede">One building. Ice, turf, film and a place to belong. Explore the training spaces and programs available at GBHL.</p></div>
 </section>
@@ -337,7 +337,7 @@ lab = head("the-lab.html",
   <div><div class="kicker">Built for athletes</div><h2>All ages. All skill levels.</h2>
   <p class="lede">From a first-year player learning to shoot to a junior athlete chasing the next level, the Lab meets you where you are.</p>
   <ul class="ticks"><li>Minor hockey players building fundamentals</li><li>Rep and AAA players adding off-ice reps</li><li>Goalies who want position-specific coaching</li><li>Junior athletes training through the season</li></ul></div>
-  <figure class="photo reveal">{img("gbhl-player-shooting-synthetic-ice.jpg", "Hockey player taking a shot on the GBHL synthetic ice")}<figcaption>Concept rendering</figcaption></figure>
+  <figure class="photo reveal">{img("gbhl-player-shooting-synthetic-ice.jpg", "Hockey player taking a shot on the GBHL synthetic ice")}</figure>
 </div></section>
 {cta("Your next shot starts here.", "Tell us who's training and what they want to work on. We'll reach out about current programs.")}
 """ + footer()
@@ -503,7 +503,7 @@ contact = head("contact.html",
       <li><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="#fff"/></svg></span><div><b>Instagram</b><a href="{IG}" rel="noopener">@georgianbayhockeylab</a></div></li>
       <li><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span><div><b>Status</b><span>Now open</span></div></li>
     </ul>
-    <figure class="photo" style="margin-top:28px;aspect-ratio:16/10">{img("gbhl-player-shooting-synthetic-ice.jpg", "Player shooting on GBHL synthetic ice")}<figcaption>Concept rendering</figcaption></figure>
+    <figure class="photo" style="margin-top:28px;aspect-ratio:16/10">{img("gbhl-player-shooting-synthetic-ice.jpg", "Player shooting on GBHL synthetic ice")}</figure>
   </aside>
 </div></section>
 """ + footer()

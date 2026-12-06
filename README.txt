@@ -30,7 +30,6 @@ Cloudflare Pages should use the main branch, no build command, and the root dire
 IMPORTANT BEFORE PUBLIC LAUNCH
 1. The contact forms are designed but email delivery is NOT connected. Set GBHL.email or GBHL.endpoint in js/site.js after GBHL provides an inbox / form endpoint.
 2. Confirm all staff titles, player affiliations, photos and permission to publish identifiable minors.
-3. Facility images tagged "Concept rendering" are illustrative renderings, not photographs of the completed facility.
 4. Confirm the final postal address against the business's official records before launch. The address above is reproduced exactly as supplied by GBHL's representative.
 5. Add the website to Google Search Console and submit /sitemap.xml after launch.
 
