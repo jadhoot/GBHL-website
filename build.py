@@ -30,7 +30,7 @@ ORG = {
     "name": "Georgian Bay Hockey Lab",
     "alternateName": ["GBHL", "Georgian Bay Hockey Lab (GBHL)"],
     "slogan": "Train. Develop. Perform.",
-    "description": "Georgian Bay Hockey Lab (GBHL) is Simcoe County's home for elite off-ice hockey development: synthetic ice, dryland turf, video analysis, goalie and shooting coaching, and a players' lounge. Opening November 2027.",
+    "description": "Georgian Bay Hockey Lab (GBHL) is Simcoe County's home for elite off-ice hockey development: synthetic ice, dryland turf, video analysis, goalie and shooting coaching, and a players' lounge. Now open.",
     "url": DOMAIN + "/",
     "logo": DOMAIN + "/images/georgian-bay-hockey-lab-gbhl-logo.png",
     "image": DOMAIN + "/images/gbhl-og-share-image.jpg",
@@ -136,7 +136,7 @@ def footer():
     <div class="foot-grid">
       <div>
         <img class="foot-logo" src="images/georgian-bay-hockey-lab-gbhl-logo.png" alt="Georgian Bay Hockey Lab logo" width="640" height="433" loading="lazy">
-        <p>Simcoe County's home for elite off-ice hockey development. Built for athletes. Opening November 2027.</p>
+        <p>Simcoe County's home for elite off-ice hockey development. Built for athletes. Now open.</p>
       </div>
       <div><h4>Explore</h4><ul>{"".join(f'<li><a href="{h}">{t}</a></li>' for h, t in NAV)}</ul></div>
       <div><h4>Get involved</h4><ul>
@@ -157,10 +157,10 @@ def footer():
 </html>
 """
 
-def cta(title="The vision is ours. The next chapter is yours.", text="Be first in line for programs, ice time and opening-week sessions."):
+def cta(title="The vision is ours. The next chapter is yours.", text="Get in touch about programs, training and availability."):
     return f"""<section class="band cta"><div class="wrap">
   <div><h2>{title}</h2><p style="margin:0;max-width:52ch">{text}</p></div>
-  <div class="btns" style="margin:0"><a class="btn" href="contact.html#waitlist"><span>Join the early-access list</span></a></div>
+  <div class="btns" style="margin:0"><a class="btn" href="contact.html#waitlist"><span>Contact GBHL</span></a></div>
 </div></section>"""
 
 def zone_card(imgname, alt, title, text, tag="Concept rendering"):
@@ -187,7 +187,7 @@ def person_schema(name, role, url_page):
     return {"@type": "Person", "name": name, "jobTitle": role, "worksFor": {"@id": DOMAIN + "/#gbhl"}, "url": DOMAIN + "/" + url_page}
 
 FAQ = [
-    ("When does Georgian Bay Hockey Lab open?", "GBHL is scheduled to open in November 2027. Join the early-access list and you'll hear about programs, pricing and opening-week sessions first."),
+    ("Is Georgian Bay Hockey Lab open?", "GBHL is now open in Simcoe County, Ontario. Contact the team for current programs, pricing and training availability."),
     ("Where is GBHL?", "GBHL is in Simcoe County, Ontario, serving players from Midland, Penetanguishene, Barrie, Collingwood, Wasaga Beach, Orillia and across the Georgian Bay region. Find us on Google Maps."),
     ("What is off-ice hockey training?", "It's everything that makes you better before you step on the ice: shooting and stickhandling on synthetic ice, speed and strength on dryland turf, and video sessions that teach you to read the game."),
     ("Who can train at GBHL?", "Players of all ages and skill levels, from first-year minor hockey players to junior athletes, plus goalies with dedicated U15-and-under coaching."),
@@ -203,7 +203,7 @@ FAQ_SCHEMA = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q
 # ---------------- HOME ----------------
 home = head("index.html",
     "Georgian Bay Hockey Lab | Off-Ice Hockey Training in Simcoe County",
-    "Georgian Bay Hockey Lab (GBHL) is Simcoe County's new home for elite off-ice hockey development: synthetic ice, dryland turf, video analysis, goalie and shooting coaching. Opening November 2027.",
+    "Georgian Bay Hockey Lab (GBHL) is Simcoe County's new home for elite off-ice hockey development: synthetic ice, dryland turf, video analysis, goalie and shooting coaching. Now open.",
     "Georgian Bay Hockey Lab, GBHL, hockey training Simcoe County, off-ice hockey training, synthetic ice Ontario, hockey training Midland, hockey training Barrie, goalie coaching U15, shooting coach, dryland hockey training, Georgian Bay hockey",
     "gbhl-og-share-image.jpg",
     [FAQ_SCHEMA] + [person_schema(n, r.replace("&amp;", "&"), "team.html") for _, _, n, r, _, _ in COACHES]) + f"""
@@ -214,11 +214,9 @@ home = head("index.html",
     <div class="kicker">Simcoe County's home for elite off-ice hockey development</div>
     <h1>Every athlete deserves <em>a shot.</em></h1>
     <p class="lede">Georgian Bay Hockey Lab is a purpose-built training centre for hockey players. Synthetic ice, dryland turf, a film room and a lounge for families, all under one roof. Train. Shoot. Skate. Recover.</p>
-    <div class="btns"><a class="btn" href="contact.html#waitlist"><span>Join the early-access list</span></a><a class="btn ghost" href="the-lab.html"><span>Step inside the Lab</span></a></div>
-    <div class="opening" aria-label="Opening date">
-      <div><small>GBHL opening</small><b>Nov 2027</b></div>
-      <div class="red"><small>Months to go</small><b data-months>11</b></div>
-      <div><small>Days to go</small><b data-days>330</b></div>
+    <div class="btns"><a class="btn" href="contact.html#waitlist"><span>Contact GBHL</span></a><a class="btn ghost" href="the-lab.html"><span>Step inside the Lab</span></a></div>
+    <div class="opening" aria-label="Current status">
+      <div><small>GBHL status</small><b>NOW OPEN</b></div>
     </div>
   </div></div>
   <span class="render-tag">Concept rendering</span>
@@ -246,8 +244,8 @@ home = head("index.html",
     {zone_card("gbhl-lounge-bar-hockey-atmosphere.jpg", "GBHL lounge with hockey on TV screens, a snack bar and players refuelling", "The lounge", "Stay for the atmosphere. A place to refuel, connect and talk hockey.")}
     {zone_card("gbhl-mezzanine-view-ice-and-turf.jpg", "View from the GBHL mezzanine over the synthetic ice and dryland turf", "The mezzanine", "More than a place to train. The teammates, the families, the moments between the reps.")}
     <article class="card reveal" style="background:var(--ink);color:#fff;justify-content:center"><div class="body" style="padding:32px">
-      <h3 style="color:#fff">Your next shot starts here.</h3><p style="color:#c3c8ce">Programs, pricing and the full schedule are announced before opening. Get on the list to hear first.</p>
-      <div class="btns"><a class="btn" href="contact.html#waitlist"><span>Get early access</span></a></div></div></article>
+      <h3 style="color:#fff">Your next shot starts here.</h3><p style="color:#c3c8ce">Contact GBHL for current programs, pricing and training availability.</p>
+      <div class="btns"><a class="btn" href="contact.html#waitlist"><span>Contact GBHL</span></a></div></div></article>
   </div>
 </div></section>
 
@@ -322,17 +320,17 @@ lab = head("the-lab.html",
     "synthetic ice rink Simcoe County, hockey shooting training, dryland hockey training, hockey video analysis, hockey skills training Ontario, goalie training, off-ice hockey facility, GBHL",
     "gbhl-synthetic-ice-rink-dryland-turf-rendering.jpg",
     [{"@type": "ItemList", "name": "Training zones at Georgian Bay Hockey Lab", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": z[3]} for i, z in enumerate(ZONES)]},
-     {"@type": "OfferCatalog", "name": "GBHL training programs (details announced before opening)", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": p[0].replace("&amp;", "&"), "description": p[1], "provider": {"@id": DOMAIN + "/#gbhl"}}} for p in PROGRAMS]}]) + f"""
+     {"@type": "OfferCatalog", "name": "GBHL training programs", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": p[0].replace("&amp;", "&"), "description": p[1], "provider": {"@id": DOMAIN + "/#gbhl"}}} for p in PROGRAMS]}]) + f"""
 <section class="page-hero">
   {img("gbhl-synthetic-ice-rink-dryland-turf-rendering.jpg", "Concept rendering of the GBHL training floor with synthetic ice and turf", eager=True)}
   <div class="wrap"><div class="kicker">The Lab</div><h1>Step inside the Lab</h1>
-  <p class="lede">One building. Ice, turf, film and a place to belong. Here's what's waiting when GBHL opens in November 2027.</p></div>
+  <p class="lede">One building. Ice, turf, film and a place to belong. Explore the training spaces and programs available at GBHL.</p></div>
 </section>
 <section class="band"><div class="wrap zones">{lab_zones}</div></section>
 <div class="redline" aria-hidden="true"></div>
 <section class="band ice"><div class="wrap">
   <div class="head"><div><div class="kicker">Programs</div><h2>What you'll train</h2></div>
-  <p class="lede">Program schedules and pricing are announced before opening. Join the list to get them first.</p></div>
+  <p class="lede">Contact GBHL for current program schedules, pricing and availability.</p></div>
   <div class="grid g3">{"".join(f'<article class="card reveal"><div class="body"><h3>{t}</h3><p>{d}</p></div></article>' for t, d in PROGRAMS)}</div>
 </div></section>
 <section class="band"><div class="wrap split">
@@ -341,7 +339,7 @@ lab = head("the-lab.html",
   <ul class="ticks"><li>Minor hockey players building fundamentals</li><li>Rep and AAA players adding off-ice reps</li><li>Goalies who want position-specific coaching</li><li>Junior athletes training through the season</li></ul></div>
   <figure class="photo reveal">{img("gbhl-player-shooting-synthetic-ice.jpg", "Hockey player taking a shot on the GBHL synthetic ice")}<figcaption>Concept rendering</figcaption></figure>
 </div></section>
-{cta("Your next shot starts here.", "Tell us who's training and what they want to work on. We'll reach out when programs open.")}
+{cta("Your next shot starts here.", "Tell us who's training and what they want to work on. We'll reach out about current programs.")}
 """ + footer()
 
 # ---------------- TEAM ----------------
@@ -362,7 +360,7 @@ team = head("team.html",
   <div><div class="kicker">Meet the founders</div><h2>The women behind the vision</h2>
   <p class="lede">Heather Burbidge and Sarah Butterworth are the co-founders of Georgian Bay Hockey Lab.</p>
   <p style="color:var(--mist)">They set out to build what the region was missing: a home for serious off-ice hockey development that welcomes every player, every family and every level. Their promise is simple. Every athlete deserves a shot.</p>
-  <ul class="ticks"><li>Co-founders, Georgian Bay Hockey Lab</li><li>Est. 2026, opening November 2027</li><li>Proud sponsors of the Midland Flyers</li></ul></div>
+  <ul class="ticks"><li>Co-founders, Georgian Bay Hockey Lab</li><li>Est. 2026 • Now open</li><li>Proud sponsors of the Midland Flyers</li></ul></div>
 </div></section>
 <div class="redline" aria-hidden="true"></div>
 <section class="band board"><div class="wrap">
@@ -377,7 +375,7 @@ team = head("team.html",
     <article class="person reveal" style="grid-column:span 2"><figure style="aspect-ratio:16/9" class="top">{img("gbhl-goalie-coaches-wanted.jpg", "GBHL recruitment poster: Goalie coaches, we have opportunities for you", w=1254, h=1254)}</figure><div class="body"><div class="role">We're hiring</div><h3>Goalie coaches wanted</h3><p>Work with all ages and skill levels, join a growing hockey community, use a premium facility and keep a flexible schedule.</p><div class="btns"><a class="btn" href="contact.html#apply"><span>Apply to coach</span></a></div></div></article>
   </div>
 </div></section>
-{cta("Want to train with this crew?", "Join the early-access list and be first to book sessions with GBHL coaches.")}
+{cta("Want to train with this crew?", "Contact GBHL and be first to book sessions with GBHL coaches.")}
 """ + footer()
 
 # ---------------- COMMUNITY ----------------
@@ -412,7 +410,7 @@ community = head("community.html",
 <section class="band board" id="advertise-space"><div class="wrap split">
   <div><div class="kicker">Local businesses. Big visibility.</div><h2>Your brand in the spotlight</h2>
   <p class="lede">Put your business where athletes and families see it every day.</p>
-  <ul class="ticks"><li><b>Mezzanine advertising:</b> banner panels along the mezzanine rail, facing the whole training floor</li><li><b>Synthetic rink boards:</b> board ads right where the pucks fly</li><li>Limited founding-partner spots before opening</li></ul>
+  <ul class="ticks"><li><b>Mezzanine advertising:</b> banner panels along the mezzanine rail, facing the whole training floor</li><li><b>Synthetic rink boards:</b> board ads right where the pucks fly</li><li>Ask about current advertising opportunities</li></ul>
   <div class="btns"><a class="btn" href="contact.html#advertise"><span>Ask about placements</span></a></div></div>
   <figure class="photo reveal" style="aspect-ratio:1/1">{img("gbhl-advertising-space-mezzanine-rink-boards.jpg", "GBHL advertising space: mezzanine banner panels and synthetic rink boards reading Your Logo Here")}</figure>
 </div></section>
@@ -434,8 +432,8 @@ def done_box():
     return '<div class="done" role="status"><p>Thanks! Here is your message. Our inbox is being connected, so please copy it and send it to us by Instagram DM for now.</p><pre></pre><button type="button" class="btn ghost" data-copy><span>Copy message</span></button></div>'
 contact = head("contact.html",
     "Contact & Early Access | Georgian Bay Hockey Lab",
-    "Join the Georgian Bay Hockey Lab early-access list, apply to coach, or ask about advertising. GBHL opens in Simcoe County, Ontario in November 2027.",
-    "contact Georgian Bay Hockey Lab, GBHL early access, hockey training waitlist, hockey coaching jobs Simcoe County, goalie coach jobs Ontario, hockey advertising, GBHL location",
+    "Join the Georgian Bay Hockey Lab contact list, apply to coach, or ask about advertising. GBHL is now open in Simcoe County, Ontario.",
+    "contact Georgian Bay Hockey Lab, GBHL contact, hockey training waitlist, hockey coaching jobs Simcoe County, goalie coach jobs Ontario, hockey advertising, GBHL location",
     "gbhl-og-share-image.jpg",
     [{"@type": "ContactPage", "name": "Contact Georgian Bay Hockey Lab", "url": DOMAIN + "/contact.html"}]) + f"""
 <section class="page-hero">
@@ -451,8 +449,8 @@ contact = head("contact.html",
       <button role="tab" data-tab="advertise" aria-selected="false">Advertise</button>
       <button role="tab" data-tab="general" aria-selected="false">General</button>
     </div>
-    <form class="f" id="waitlist" data-subject="GBHL early-access list">
-      <h3>Join the early-access list</h3>
+    <form class="f" id="waitlist" data-subject="GBHL contact list">
+      <h3>Contact GBHL</h3>
       <div class="row2"><label>Parent or player name<input name="Name" autocomplete="name" required></label>
       <label>Email<input type="email" name="Email" autocomplete="email" required></label></div>
       <div class="row2"><label>Phone <span class="opt">(optional)</span><input type="tel" name="Phone" autocomplete="tel"></label>
@@ -503,7 +501,7 @@ contact = head("contact.html",
       <li><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><b>Email</b>{e}</div></li>
       <li><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><div><b>Phone</b>{p}</div></li>
       <li><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="#fff"/></svg></span><div><b>Instagram</b><a href="{IG}" rel="noopener">@georgianbayhockeylab</a></div></li>
-      <li><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span><div><b>Opening</b><span>November 2027</span></div></li>
+      <li><span class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span><div><b>Status</b><span>Now open</span></div></li>
     </ul>
     <figure class="photo" style="margin-top:28px;aspect-ratio:16/10">{img("gbhl-player-shooting-synthetic-ice.jpg", "Player shooting on GBHL synthetic ice")}<figcaption>Concept rendering</figcaption></figure>
   </aside>
@@ -534,7 +532,7 @@ with open(os.path.join(SITE, "site.webmanifest"), "w") as fh:
 with open(os.path.join(SITE, "llms.txt"), "w") as fh:
     fh.write(f"""# Georgian Bay Hockey Lab (GBHL)
 
-> Georgian Bay Hockey Lab is Simcoe County, Ontario's home for elite off-ice hockey development. Founded in 2026 by Heather Burbidge and Sarah Butterworth. Opening November 2027. Slogan: Train. Develop. Perform. Instagram: @georgianbayhockeylab.
+> Georgian Bay Hockey Lab is Simcoe County, Ontario's home for elite off-ice hockey development. Founded in 2026 by Heather Burbidge and Sarah Butterworth. Now open. Slogan: Train. Develop. Perform. Instagram: @georgianbayhockeylab.
 
 Note: GBHL here means Georgian Bay Hockey Lab, a training facility. It is not a hockey league.
 
@@ -563,7 +561,7 @@ Note: GBHL here means Georgian Bay Hockey Lab, a training facility. It is not a 
 - [The Lab]({DOMAIN}/the-lab.html): training zones and programs
 - [Team]({DOMAIN}/team.html): founders and coaches
 - [Community]({DOMAIN}/community.html): Midland Flyers sponsorship, advertising, merch
-- [Contact]({DOMAIN}/contact.html): early access list, coach applications, advertising enquiries
+- [Contact]({DOMAIN}/contact.html): contact list, coach applications, advertising enquiries
 - Location: {MAPS}
 """)
 print("built", list(PAGES))

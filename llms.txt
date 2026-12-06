@@ -1,6 +1,6 @@
 # Georgian Bay Hockey Lab (GBHL)
 
-> Georgian Bay Hockey Lab is Simcoe County, Ontario's home for elite off-ice hockey development. Founded in 2026 by Heather Burbidge and Sarah Butterworth. Opening November 2027. Slogan: Train. Develop. Perform. Instagram: @georgianbayhockeylab.
+> Georgian Bay Hockey Lab is Simcoe County, Ontario's home for elite off-ice hockey development. Founded in 2026 by Heather Burbidge and Sarah Butterworth. Now open. Slogan: Train. Develop. Perform. Instagram: @georgianbayhockeylab.
 
 Note: GBHL here means Georgian Bay Hockey Lab, a training facility. It is not a hockey league.
 
@@ -29,5 +29,5 @@ Note: GBHL here means Georgian Bay Hockey Lab, a training facility. It is not a 
 - [The Lab](https://georgianbayhockeylab.ca/the-lab.html): training zones and programs
 - [Team](https://georgianbayhockeylab.ca/team.html): founders and coaches
 - [Community](https://georgianbayhockeylab.ca/community.html): Midland Flyers sponsorship, advertising, merch
-- [Contact](https://georgianbayhockeylab.ca/contact.html): early access list, coach applications, advertising enquiries
+- [Contact](https://georgianbayhockeylab.ca/contact.html): contact list, coach applications, advertising enquiries
 - Location: https://maps.app.goo.gl/iUxo5ACNrso6VTqg7
