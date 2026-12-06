@@ -1,31 +1,37 @@
-GEORGIAN BAY HOCKEY LAB — WEBSITE STARTER
-========================================
+GEORGIAN BAY HOCKEY LAB — FINAL WEBSITE BUILD
+============================================
 
-Files:
+PAGES
 - index.html       Home
-- programs.html    Programs & Training
-- about.html       About GBHL
-- gallery.html     Gallery
-- contact.html     Contact form (visual/front-end only)
-- styles.css      Responsive styling
-- script.js       Basic form interaction
-- assets/          Uploaded GBHL images and logo
+- the-lab.html     The Lab / Programs
+- team.html        Founders and coaches
+- community.html   Midland Flyers, advertising and merch
+- contact.html     Early access, coach applications, advertising and general enquiries
 
-PREVIEW:
-Open index.html in a browser.
+ASSETS / SEO
+- images/          All GBHL supplied photos, renderings, logo and icons
+- css/site.css     Responsive styling and mobile navigation
+- js/site.js       Mobile menu, countdown, tabs and inquiry form behaviour
+- sitemap.xml      XML sitemap
+- robots.txt       Search engine crawling instructions
+- llms.txt         Plain-language site summary
+- site.webmanifest App icons and theme
 
-DEPLOY:
-Upload the contents of this folder to Cloudflare Pages (direct upload) or push to GitHub and connect the repository to Cloudflare Pages.
+CONFIRMED ADDRESS
+21 Bertram Industrial Pkwy, Springwater, ON L9X 1A2
+Google Maps: https://maps.app.goo.gl/iUxo5ACNrso6VTqg7
+Instagram: https://www.instagram.com/georgianbayhockeylab/
 
-IMPORTANT BEFORE PUBLIC LAUNCH:
-1. Confirm all programs, services, address and business details with GBHL.
-2. Contact form is currently a front-end demo. Connect a form backend / email destination before accepting real submissions.
-3. Confirm parental/guardian permission for identifiable minors in photos.
-4. Confirm commercial permission for player images and any third-party photography.
-5. Add verified coach bios, player features, phone, email, hours and exact location.
-6. The page does not currently publish unverified player bios or statistics.
-7. This starter uses Google Fonts from an external CDN.
+DEPLOYMENT
+Upload the CONTENTS of this folder to the root of the GitHub repository.
+Keep css/, js/, images/ and all five HTML files side by side.
+Cloudflare Pages should use the main branch, no build command, and the root directory as the output directory.
 
-Google Maps and Instagram links are already included:
-https://maps.app.goo.gl/iUxo5ACNrso6VTqg7
-https://www.instagram.com/georgianbayhockeylab/
+IMPORTANT BEFORE PUBLIC LAUNCH
+1. The contact forms are designed but email delivery is NOT connected. Set GBHL.email or GBHL.endpoint in js/site.js after GBHL provides an inbox / form endpoint.
+2. Confirm all staff titles, player affiliations, photos and permission to publish identifiable minors.
+3. Facility images tagged "Concept rendering" are illustrative renderings, not photographs of the completed facility.
+4. Confirm the final postal address against the business's official records before launch. The address above is reproduced exactly as supplied by GBHL's representative.
+5. Add the website to Google Search Console and submit /sitemap.xml after launch.
+
+The website is a static HTML/CSS/JS build and does not require Wix or a framework build step.
