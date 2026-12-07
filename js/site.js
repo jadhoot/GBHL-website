@@ -1,7 +1,7 @@
 /* Georgian Bay Hockey Lab - site script
-   CONFIG: set GBHL.email once GBHL confirms their inbox (forms will then open an email to it).
+   CONFIG: forms open a pre-addressed email to the confirmed GBHL inbox. Visitors must press Send in their email app.
    To send forms straight to an inbox without email apps, set GBHL.endpoint to a Formspree / Basin URL. */
-var GBHL = { email: "", endpoint: "", opening: new Date(2027, 10, 1) };
+var GBHL = { email: "gbayhockeylab@gmail.com", endpoint: "", opening: new Date(2026, 11, 1) };
 
 (function () {
   // mobile nav

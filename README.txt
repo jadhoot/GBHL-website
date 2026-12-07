@@ -34,3 +34,9 @@ IMPORTANT BEFORE PUBLIC LAUNCH
 5. Add the website to Google Search Console and submit /sitemap.xml after launch.
 
 The website is a static HTML/CSS/JS build and does not require Wix or a framework build step.
+
+
+December 2026 update: static website files are ready to upload to the repository root. Cloudflare Pages does not need build.py. Keep images/, css/ and js/ folders at the same level as index.html.
+
+CONTACT FORMS
+The contact forms are configured for gbayhockeylab@gmail.com. Submitting a form opens the visitor's default email app with the enquiry pre-filled; the visitor must press Send. For true direct web-form delivery without an email app, connect a form service such as Formspree/Basin and configure its endpoint in js/site.js.
