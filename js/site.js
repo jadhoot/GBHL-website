@@ -1,7 +1,7 @@
 /* Georgian Bay Hockey Lab - site script
-   CONFIG: forms open a pre-addressed email to the confirmed GBHL inbox. Visitors must press Send in their email app.
-   To send forms straight to an inbox without email apps, set GBHL.endpoint to a Formspree / Basin URL. */
-var GBHL = { email: "gbayhockeylab@gmail.com", endpoint: "", opening: new Date(2026, 11, 1) };
+   CONFIG: forms are delivered straight to the GBHL inbox through FormSubmit (formsubmit.co), no email app needed.
+   If GBHL.endpoint is emptied, forms fall back to opening a pre-addressed email. */
+var GBHL = { email: "gbayhockeylab@gmail.com", endpoint: "https://formsubmit.co/ajax/gbayhockeylab@gmail.com", opening: new Date(2026, 11, 1) };
 
 (function () {
   // mobile nav
@@ -61,8 +61,13 @@ var GBHL = { email: "gbayhockeylab@gmail.com", endpoint: "", opening: new Date(2
       pre.textContent = text;
 
       if (GBHL.endpoint) {
+        fd.append("_subject", subject);
+        fd.append("_template", "table");
+        if (fd.get("Email")) fd.append("_replyto", fd.get("Email"));
+        done.querySelector("p").textContent = "Sending...";
         fetch(GBHL.endpoint, { method: "POST", body: fd, headers: { Accept: "application/json" } })
-          .then(function (r) { done.querySelector("p").textContent = r.ok ? "Thanks! Your message reached the GBHL team. We'll be in touch." : "Something went wrong. Please copy your message below and send it to us on Instagram."; })
+          .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return r.ok && String(j.success) !== "false"; }); })
+          .then(function (ok) { done.querySelector("p").textContent = ok ? "Thanks! Your message reached the GBHL team. We'll be in touch." : "Something went wrong. Please copy your message below and email it to " + GBHL.email + "."; })
           .catch(function () { done.querySelector("p").textContent = "We couldn't send that. Please copy your message below and DM us on Instagram."; });
       } else if (GBHL.email) {
         location.href = "mailto:" + GBHL.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
